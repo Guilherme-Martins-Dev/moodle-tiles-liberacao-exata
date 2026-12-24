@@ -46,6 +46,16 @@ O projeto configura o plugin com semanas **arredondadas para baixo**, para que o
 
 Detalhes: [doc/SALA_SCRIPT.md](doc/SALA_SCRIPT.md) e [doc/LICENCIAMENTO.md](doc/LICENCIAMENTO.md).
 
+## Novo modo: calendário avaliativo
+
+Além da liberação por matrícula, o repositório tem um segundo modo que abre e encerra **avaliações (NP1, NP2, Final) em datas exatas, iguais para todos os alunos da sala**, a partir das **datas de início e de término do curso** (NP1 do início ao término, NP2 um mês depois, Final após o término para elegíveis), e controla as atividades Questionário e Tarefa dessas seções. Usa o plugin Data relativa para as janelas nativas e o script para compensar as folgas. O modo da matrícula acima continua como padrão e não muda.
+
+```
+node banners/gerar.js --dados=banners/dados.avaliativo.exemplo.json --saida=exemplo-avaliativo/saida --preview=exemplo-avaliativo/preview.html
+```
+
+Gera os banners, um **guia de configuração** do plugin (condições positivas e negativas, datas reais e nativas, folgas), a matriz de homologação e uma prévia funcional. Falta a homologação no AVA. Atenção: o script é controle na interface; o bloqueio efetivo da realização exige as datas nativas exatas de cada Questionário e Tarefa. Detalhes: [doc/CALENDARIO_AVALIATIVO.md](doc/CALENDARIO_AVALIATIVO.md) e [doc/CONFIGURACAO_AVALIACOES.md](doc/CONFIGURACAO_AVALIACOES.md).
+
 ## Estrutura
 
 ```
@@ -57,12 +67,19 @@ banners/
   src/psi-sala.js       script da sala (liberação no dia exato)
   src/psi-licenca.js    autoria e conferência da licença do domínio
   src/licenca.pub.json  chave pública das licenças
+  avaliativo.js         gerador do modo calendário avaliativo
+  dados.avaliativo.exemplo.json  dados fictícios do modo calendário avaliativo
+  src/psi-calendario-motor.js    motor de datas, folgas e estados (usado pelo gerador e pelo runtime)
+  src/psi-avaliacoes.js          script da sala do calendário avaliativo
   tratar-imagens.ps1    padroniza retratos (arco e medalhão)
 exemplo/                banners e prévia gerados a partir dos dados de exemplo
+exemplo-avaliativo/     saída e prévia do modo calendário avaliativo (dados fictícios)
 testes/                 testes automatizados (jsdom)
 doc/
   SALA_SCRIPT.md        funcionamento, instalação e diagnóstico
   LICENCIAMENTO.md      autoria, licença por domínio e uso não autorizado
+  CALENDARIO_AVALIATIVO.md   modo calendário avaliativo: arquitetura, estados, limites, homologação
+  CONFIGURACAO_AVALIACOES.md configuração das avaliações no Moodle, passo a passo
   HISTORICO.md          versões, falhas encontradas e como foram resolvidas
 img/                    pastas para logo, retratos e temas (as imagens não são versionadas)
 ```
@@ -110,7 +127,7 @@ npm install
 npm test
 ```
 
-O `npm test` gera os banners de exemplo e roda 49 verificações (50 na máquina do autor, que tem a chave para testar a licença plena):
+O `npm test` gera os exemplos e roda as duas suítes: a do modo da matrícula, com 49 verificações (50 na máquina do autor, que tem a chave para testar a licença plena), e a do calendário avaliativo, com 224 (motor, gerador e runtime em jsdom). Na primeira:
 - trava dos tiles e data exata;
 - seção aberta por link, com e sem cache;
 - navegação desviada para a Pesquisa e menu lateral;

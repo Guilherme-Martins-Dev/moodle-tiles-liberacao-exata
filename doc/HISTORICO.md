@@ -119,8 +119,33 @@ O link direto de uma atividade (`mod/…`) não carrega o banner da seção. Nos
 
 ---
 
+## Calendário avaliativo (modo novo, branch feature/calendario-avaliativo)
+
+Fase 1 (funcional), a partir de `doc/ESPECIFICACAO_CALENDARIO_AVALIATIVO.md`. O modo da matrícula não foi alterado: a linha de base de 50/50 verificações do legado se manteve depois das mudanças.
+
+- Motor único (`psi-calendario-motor.js`): validação do schema, conversão para dias/semanas do plugin, folgas, janelas, estados, fuso e leitura de datas. Usado pelo gerador e empacotado no runtime.
+- Runtime próprio (`psi-avaliacoes.js`): início do curso inferido das restrições nativas, controle de tiles, seções e atividades quiz/assign, navegação, um único observador e um único timer.
+- Gerador (`avaliativo.js`, chamado por `gerar.js` quando `modo = calendario_avaliativo`): fragmentos neutros, guia de configuração, matriz e prévia.
+- Falhas encontradas e corrigidas no caminho: `agora()` devolvia `false` sem simulação; restrição de atividade tomada como restrição da seção; "lançamento de notas da avaliação final" casando com o alias da Final; exceção fora da seção ficando "aguardando" para sempre. Detalhes em `doc/CALENDARIO_AVALIATIVO.md`.
+- Fase 2 (layout do banner principal): `00_calendario.html` ganhou o design do banner anterior (fundo e logo em base64 via `imagens.fundo`/`imagens.logo`, painel de datas, legenda e vista de prazos com cartões e contagem regressiva), sem nenhuma data fixa: o runtime preenche tudo a partir do início do curso. Falhas no caminho: crédito do autor duplicado (a licença exige o `.psi-credito` como filho direto do banner), indicador de progresso do Tiles sobrepondo a pílula do tile travado (o script esconde o progresso enquanto o tile está travado). As imagens de teste (`img/teste/`) ficam fora do Git.
+- Layout padronizado dos quatro banners (calendário, NP1, NP2 e Final): mesma moldura, fundo verde e logo em base64, sem o nome do período no título. Os textos dos banners antigos (composição das notas, cálculo da média, orientações) passaram para `conteudo` na configuração, com blocos tipados e validados; o responsivo é só CSS (`flex-wrap` e `clamp`), sem o JavaScript de redimensionamento dos banners anteriores. O link do mapa de notas usa o endereço do Moodle e o curso da página, sem domínio fixo.
+- Reestruturação dos banners (pareceres de aluno, gestor e QA): faixa de estado enxuta (pílula + uma frase + contagem; linha "Período" só em "A iniciar" e "Encerrado"); contagem em dias acima de 48 h e h/m/s abaixo; "Finalizando" com "Encerra hoje às HH:MM" e pulso sutil; botão "Ir para a atividade" (`data-psi-av-ir`); fórmula da média em uma linha `( A + B ) ÷ 2 = resultado` com `aria-label` por extenso; calendário com botão "Ver prazos" no cabeçalho, chip de situação por avaliação e "Hoje: dd/mm/aaaa"; `visivelEm` por bloco e `encerrado` no esquema de `conteudo`; composição compactada; nada abaixo de 12 px nos textos controlados. Animações (entrada escalonada, transição de cor, hover/foco, pulso) injetadas por `estilo()`, só `transform`/`opacity`, desligadas com `prefers-reduced-motion`. Nenhum timer novo: o único `setTimeout` também acorda 48 h e 24 h antes do fim. Testes: 222/222 no modo novo, 50/50 no legado.
+- Redesenho dos quatro banners: capa verde com o logo em uma aba que nasce da borda superior, folha clara com o conteúdo, percurso numerado das avaliações no principal, boas-vindas vindas de `dados.boasVindas` (com validação), fórmula da média como fração (pilha abaixo de 700 px) e foco visível azul sobre a folha. Testes: 252/252 no modo novo, 50/50 no legado.
+- **Não validado em Moodle real.** Pendências de homologação (formato "De/Até" do plugin, "0 dias", datas nativas de Questionário e Tarefa, fuso, restore) estão em `doc/CALENDARIO_AVALIATIVO.md`.
+- **Regras da especificação v1.3 (16/12/2026):** término por `course.enddate`; NP1 sem condição de abertura no plugin; NP2 um mês civil após o início, sobreposta à NP1; Final após o término, por restrição nativa de Nota, desabilitada enquanto houver pendência; datas pelo serviço de cursos do Moodle, com restrições, cache e datas explícitas como reserva. Substitui as janelas D+0/D+70/D+84 descritas acima.
+
+---
+
 ## Dificuldades de desenvolvimento
 
 - **Filtros do Moodle:** o runtime vai empacotado em base64 dentro de `new Function(atob(...))`, para que os filtros de texto (URLs, emoticons, glossário) e o editor não alterem o código.
 - **Sem acesso de administrador:** tudo precisa funcionar a partir da descrição das seções. Não há HTML adicional do site nem plugins novos.
 - **Testes fora do AVA:** foram feitos com jsdom e com a marcação real dos tiles, usando dados fictícios. O comportamento final foi validado no Moodle com aluno de teste, ajustando a data de inscrição e com `?psiDebug=1&psiAgora=…`.
+
+---
+
+## Blocos da sala e aviso de média
+
+- O gerador dos blocos de conteúdo passou a ser versionado (`banners/gerar-blocos.js`), com cabeçalho claro comum, ícones em PNG (o editor do Moodle pode remover SVG) e sem gradientes, emojis ou logo.
+- Videoaulas reescritas: filtros e aulas saem prontos no HTML, o script só alterna estados (o foco do teclado não se perde) e os IDs configurados são preservados. Removidos o modo escuro (inclusive o automático por horário) e a responsividade por JavaScript.
+- NP1: o texto "Atenção" saiu de baixo da fórmula e virou o aviso de média, logo depois da faixa de estado. O botão do mapa de notas passou a secundário.

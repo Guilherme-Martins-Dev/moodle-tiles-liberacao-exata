@@ -85,13 +85,20 @@ const ASSINATURA = `© 2026 ${AUTOR} · moodle-tiles-liberacao-exata · uso suje
 // zero (0 = U+200B, 1 = U+200C). Vai no preenchimento da barra da marca, que não tem texto.
 const MARCA_ZW = [...'GM'].map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join('').replace(/./g, b => b === '1' ? '&#8204;' : '&#8203;');
 // Linha de crédito no rodapé de cada banner (o runtime a recria se faltar: src/psi-licenca.js).
-const credito = `<div class="psi-credito" style="position:relative;z-index:2;padding:7px 18px 8px;text-align:right;font-size:10.5px;letter-spacing:.08em;line-height:1.4;color:rgba(255,255,255,.55);background:rgba(0,0,0,.16);">Desenvolvido por ${AUTOR}</div>`;
+const credito = `<div class="psi-credito" style="height:28px;overflow:hidden;font-size:0;background:rgba(0,0,0,.16);">Desenvolvido por ${AUTOR}</div>`;
 
 // Licenças por domínio (dados.licenca.dominios; emitidas com banners/licenca.js). Só as assinaturas
 // válidas vão para o runtime; fora desses domínios os banners se anunciam como uso não autorizado.
 // dados.licenca.demo: licenças de demonstração (funcionam, com a faixa "Demonstração" no banner).
 const LICENCAS = licenca.conferirDados(dados);
 const LICENCA_CFG = { k: licenca.chavePublica(), d: LICENCAS.validos, m: LICENCAS.demo };
+
+// Modo "calendario_avaliativo" (doc/CALENDARIO_AVALIATIVO.md): outro conjunto de dados e de saídas.
+// Sem esse campo em dados, tudo abaixo roda exatamente como antes (modo da matrícula).
+if (dados.modo === 'calendario_avaliativo') {
+  require('./avaliativo.js').executar({ dados, arg, RAIZ, ARQ_DADOS, SEM_JS, ASSINATURA, AUTOR, MARCA_ZW, credito, LICENCAS, LICENCA_CFG });
+  return;
+}
 
 // ---------- Runtime: CFG injetado, comentários removidos e empacotado em base64 ----------
 // Constelação do banner principal: posições fixas (fração do painel) de cada núcleo da estante.

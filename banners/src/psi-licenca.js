@@ -34,7 +34,7 @@
   var AVISO = 'Uso não autorizado · © ' + AUTOR + ' · ' + REPO;
   var FRASE = 'Este material usa o projeto Moodle Tiles Liberação Exata, de ' + AUTOR + ', sem autorização.';
   // Mesmo estilo da linha gerada em banners/gerar.js (raiz).
-  var ESTILO_CREDITO = 'position:relative;z-index:2;padding:7px 18px 8px;text-align:right;font-size:10.5px;letter-spacing:.08em;line-height:1.4;color:rgba(255,255,255,.55);background:rgba(0,0,0,.16);';
+  var ESTILO_CREDITO = 'height:28px;overflow:hidden;font-size:0;background:rgba(0,0,0,.16);'; // faixa sem texto na tela; a autoria fica no código
   var ESTILO_AVISO = 'display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;left:0;right:0;top:0;z-index:50;box-sizing:border-box;padding:9px 16px;background:#B00020;color:#FFFFFF;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:.02em;text-align:center;overflow-wrap:anywhere;';
 
   var DEMO = 'Demonstração · © ' + AUTOR + ' · ' + REPO;

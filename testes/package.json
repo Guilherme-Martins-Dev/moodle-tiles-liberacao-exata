@@ -3,10 +3,12 @@
   "private": true,
   "author": "Guilherme Martins (https://github.com/Guilherme-Martins-Dev)",
   "license": "UNLICENSED",
-  "description": "Testes do script da sala, do runtime e da licença (jsdom), sobre os banners de exemplo. Dados fictícios.",
+  "description": "Testes do script da sala (modo da matrícula) e do calendário avaliativo (motor, gerador e runtime) em jsdom, sobre os exemplos fictícios.",
   "scripts": {
     "gerar": "node ../banners/gerar.js --dados=../banners/dados.exemplo.json --saida=../exemplo/saida --preview=../exemplo/preview.html --tratadas=sem-fotos",
-    "test": "npm run gerar --silent && node sala.test.js"
+    "test": "npm run gerar --silent && node sala.test.js && npm run test:avaliativo --silent && node blocos.test.js",
+    "gerar:avaliativo": "node ../banners/gerar.js --dados=../banners/dados.avaliativo.exemplo.json --saida=../exemplo-avaliativo/saida --preview=../exemplo-avaliativo/preview.html",
+    "test:avaliativo": "npm run gerar:avaliativo --silent && node avaliativo.test.js"
   },
   "devDependencies": {
     "jsdom": "^26.1.0"
