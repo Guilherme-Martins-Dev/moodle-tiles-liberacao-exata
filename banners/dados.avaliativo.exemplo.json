@@ -1,0 +1,266 @@
+{
+  "modo": "calendario_avaliativo",
+  "marca": {
+    "nome": "Instituição Exemplo"
+  },
+  "licenca": {
+    "titular": "Instituição Exemplo",
+    "dominios": {},
+    "demo": {
+      "ava.exemplo.edu": "v7V8ePDRxj9wOwuzd5H-xrYvTJYCgnQRdqIxrAl8nNIZpjgdWqeUxs0R5-bxV7-K_MbvlkkbrqG9zk39xCGD2g"
+    }
+  },
+  "boasVindas": {
+    "titulo": "Boas-vindas à disciplina de Estudo Dirigido",
+    "texto": "Que bom ter você aqui. Nesta sala você acompanha quando cada avaliação abre e encerra e encontra as orientações de cada uma. Comece pelo calendário abaixo e reserve um tempo na sua rotina para estudar antes de cada prazo."
+  },
+  "oferta": {
+    "titulo": "Oferta de exemplo",
+    "periodo": "AAAA.S",
+    "inicioReferencia": "2027-01-04",
+    "observacao": "inicioReferencia e terminoReferencia servem só à prévia, ao guia e aos testes: no AVA o runtime lê as datas do próprio curso.",
+    "terminoReferencia": "2027-04-01"
+  },
+  "calendario": {
+    "referenciaInicio": "course.startdate",
+    "referenciaTermino": "course.enddate",
+    "timezone": "America/Fortaleza",
+    "limiteDiasPlugin": 59,
+    "limiteSemanasPlugin": 52,
+    "plugin": {
+      "zeroSuportado": null,
+      "menorUnidade": null,
+      "aposTermino": true
+    }
+  },
+  "restricoes": {
+    "secoes": true,
+    "atividades": true,
+    "tiposAtividades": [
+      "quiz",
+      "assign"
+    ],
+    "herdarPeriodoDaSecao": true,
+    "excluir": [],
+    "excecoes": []
+  },
+  "navegacao": {
+    "destinoSeguro": null
+  },
+  "avaliacoes": {
+    "NP1": {
+      "rotulo": "NP1",
+      "aliases": [
+        "Avaliação NP1",
+        "Avaliação NP1 (Questionários)"
+      ],
+      "inicio": {
+        "tipo": "dias",
+        "valor": 0
+      },
+      "aberturaRelativaPlugin": false,
+      "encerramento": "course.enddate"
+    },
+    "NP2": {
+      "rotulo": "NP2",
+      "aliases": [
+        "Avaliação NP2"
+      ],
+      "inicio": {
+        "tipo": "meses_civis",
+        "valor": 1
+      },
+      "encerramento": "course.enddate",
+      "ocultarAntesDaAbertura": true
+    },
+    "FINAL": {
+      "rotulo": "Final (Recuperação de Nota)",
+      "aliases": [
+        "Avaliação Final",
+        "Avaliação Final (Recuperação de Nota)"
+      ],
+      "inicio": "course.enddate",
+      "duracaoDias": 3,
+      "ocultarEnquantoIndisponivel": true,
+      "elegibilidade": {
+        "fonte": "restricao_nativa_nota",
+        "itemNota": "Média regular (item fictício)",
+        "minimoPercentualInclusivo": 40,
+        "maximoPercentualExclusivo": 70,
+        "criterioConsolidacao": "Todos os itens de NP1 e NP2 corrigidos (critério fictício)",
+        "criterioConfirmado": true
+      }
+    }
+  },
+  "conteudo": {
+    "NP1": {
+      "titulo": "Instruções para suas Avaliações",
+      "avisoMedia": {
+        "rotulo": "Atenção:",
+        "texto": "A média mínima para aprovação na disciplina é **7,0 pontos**. Caso sua média fique entre 4,0 e 6,9 pontos, você precisará realizar a Avaliação Final.",
+        "faixas": [
+          {
+            "faixa": "7,0 ou mais",
+            "resultado": "Aprovado"
+          },
+          {
+            "faixa": "4,0 a 6,9",
+            "resultado": "Avaliação Final"
+          }
+        ]
+      },
+      "blocos": [
+        {
+          "tipo": "grupos",
+          "titulo": "Composição das avaliações",
+          "grupos": [
+            {
+              "titulo": "Avaliação NP1",
+              "atual": true,
+              "itens": [
+                {
+                  "titulo": "4 questionários",
+                  "texto": "2,5 pontos cada um."
+                }
+              ],
+              "valor": "Vale até 10,0 pontos"
+            },
+            {
+              "titulo": "Avaliação NP2",
+              "itens": [
+                {
+                  "titulo": "10 questões objetivas",
+                  "texto": "Uma única tentativa, com 60 minutos."
+                }
+              ],
+              "valor": "Vale até 10,0 pontos"
+            }
+          ]
+        },
+        {
+          "tipo": "media",
+          "titulo": "Cálculo da média",
+          "formula": {
+            "termos": [
+              "Avaliação NP1",
+              "Avaliação NP2"
+            ],
+            "operador": "+",
+            "divisor": "2",
+            "comparador": "=",
+            "resultado": "Média da Disciplina"
+          }
+        },
+        {
+          "tipo": "acao",
+          "titulo": "Quer acompanhar suas notas?",
+          "botao": "Acessar mapa de notas",
+          "texto": "Clique no botão para acessar o mapa de notas desta disciplina."
+        }
+      ],
+      "subtitulo": "Entenda a composição da sua nota e como a média da disciplina é calculada."
+    },
+    "NP2": {
+      "subtitulo": "Leia atentamente as instruções antes de iniciar sua avaliação.",
+      "introducao": "Antes de começar, confira as **principais orientações da sua Avaliação NP2**.",
+      "blocos": [
+        {
+          "tipo": "cartoes",
+          "itens": [
+            {
+              "titulo": "10 questões objetivas",
+              "texto": "A avaliação é composta por 10 questões objetivas."
+            },
+            {
+              "titulo": "Apenas uma alternativa correta",
+              "texto": "Em cada questão objetiva, somente uma alternativa deverá ser selecionada."
+            },
+            {
+              "titulo": "Uma única tentativa",
+              "texto": "Você terá apenas uma tentativa para realizar e concluir a avaliação."
+            },
+            {
+              "titulo": "Tempo limite: 60 minutos",
+              "texto": "Após esse período, a avaliação será finalizada automaticamente."
+            }
+          ],
+          "visivelEm": [
+            "aguardando",
+            "disponivel"
+          ]
+        },
+        {
+          "tipo": "destaque",
+          "titulo": "Boa sorte e sucesso!",
+          "texto": "Leia cada questão com atenção, organize seu tempo e realize sua avaliação com tranquilidade.",
+          "visivelEm": [
+            "aguardando",
+            "disponivel"
+          ]
+        }
+      ],
+      "introducaoVisivelEm": [
+        "aguardando",
+        "disponivel"
+      ],
+      "subtituloVisivelEm": [
+        "aguardando",
+        "disponivel"
+      ]
+    },
+    "FINAL": {
+      "titulo": "Avaliação Final · Recuperação de Nota",
+      "blocos": [
+        {
+          "tipo": "cartoes",
+          "titulo": "Siga as instruções abaixo.",
+          "itens": [
+            {
+              "titulo": "Observação",
+              "texto": "Verifique sua média na disciplina. Entre **4,0 e 6,9, realize a Avaliação Final**."
+            },
+            {
+              "titulo": "Formato",
+              "texto": "Terá **10 questões objetivas**."
+            },
+            {
+              "titulo": "Tempo e Encerramento",
+              "texto": "Você terá 60 minutos para responder. A avaliação será **fechada automaticamente** após esse prazo."
+            }
+          ],
+          "visivelEm": [
+            "aguardando",
+            "disponivel"
+          ]
+        },
+        {
+          "tipo": "media",
+          "titulo": "Como calcular a sua média?",
+          "formula": {
+            "termos": [
+              "Média da Disciplina",
+              "Avaliação Final"
+            ],
+            "operador": "+",
+            "divisor": "2",
+            "comparador": "≥",
+            "resultado": "5,0",
+            "selo": "Aprovado"
+          },
+          "aviso": {
+            "texto": "Para aprovação após a Avaliação Final, a média calculada precisa ser igual ou superior a **5,0 pontos**."
+          }
+        },
+        {
+          "tipo": "destaque",
+          "titulo": "Prepare-se bem e aproveite essa oportunidade!",
+          "texto": "Esta é a sua chance de recuperar a nota e concluir a disciplina com sucesso.",
+          "visivelEm": [
+            "aguardando",
+            "disponivel"
+          ]
+        }
+      ]
+    }
+  }
+}

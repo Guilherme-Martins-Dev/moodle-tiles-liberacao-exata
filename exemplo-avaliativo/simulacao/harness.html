@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>harness</title><body><script>
+const C=[['2027-01-03T23:59:59'],['2027-01-04T00:00:00'],['2027-03-14T23:59:59'],['2027-03-15T00:00:00'],['2027-03-16T23:59:59'],['2027-03-17T00:00:00'],['2027-03-21T23:59:59'],['2027-03-22T00:00:00'],['2027-03-28T23:59:59'],['2027-03-29T00:00:00'],['2027-03-31T23:59:59'],['2027-04-01T00:00:00'],['2027-04-04T23:59:59'],['2027-04-05T00:00:00']];
+const esp=ms=>new Promise(r=>setTimeout(r,ms));
+window.rodar=async function(){
+  const out=[];
+  for(let i=0;i<C.length;i++){
+    const f=document.createElement('iframe');f.style.cssText='width:1000px;height:700px';document.body.appendChild(f);
+    f.src='cenario_'+String(i+1).padStart(2,'0')+'.html?psiDebug=1&psiAgora='+C[i][0];
+    await new Promise(r=>f.onload=r);await esp(700);
+    const w=f.contentWindow,d=w.document,o={t:C[i][0]};
+    try{
+      const dg=w.PsiAvaliacoes.diagnostico();o.fase=dg.fase;o.inicio=dg.inicio&&dg.inicio.local;o.origem=dg.inicio&&dg.inicio.origem;
+      o.est=Object.fromEntries(Object.entries(dg.avaliacoes).map(([k,v])=>[k,v.real+'/'+v.visual]));
+      o.tile={};[3,4,5].forEach(n=>{const t=d.querySelector('#tile-'+n);const b=t.querySelector('.badge');
+        const a=t.querySelector('a.tile-link');const ev=new w.MouseEvent('click',{bubbles:true,cancelable:true});a.dispatchEvent(ev);
+        o.tile[n]={pilula:b?b.textContent:null,trava:t.getAttribute('data-psi-av-trava'),abre:!ev.defaultPrevented&&!!a.getAttribute('href')};});
+      o.sec={};[4,5].forEach(n=>{const s=d.querySelector('#section-'+n);const av=s.querySelector('.psi-av-aviso');
+        o.sec[n]={classe:s.className.replace('section main','').trim(),aviso:av?av.textContent.replace(/\s+/g,' ').trim():null,
+          ativ:[...s.querySelectorAll('li.activity')].map(l=>{const a=l.querySelector('a.aalink');const ev=new w.MouseEvent('click',{bubbles:true,cancelable:true});a.dispatchEvent(ev);
+            return l.id+':'+(l.getAttribute('data-psi-av-trava')||'livre')+(ev.defaultPrevented?'(clique barrado)':'(clique ok)')})}});
+      o.banner=[...d.querySelectorAll('[data-psi-av-datas],[data-psi-av-estado]')].map(e=>e.textContent.trim()).slice(0,6);
+      o.faixa=!!d.querySelector('.psi-aviso-licenca');
+    }catch(e){o.erro=String(e)}
+    out.push(o);f.style.display='none';
+  }
+  return out;
+};
+</script>

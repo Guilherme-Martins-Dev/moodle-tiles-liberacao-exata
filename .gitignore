@@ -1,7 +1,10 @@
 # Dados e documentos da instituição (ficam só na máquina local)
 banners/dados.json
 banners/saida/
+banners/saida-avaliativo/
 banners/preview.html
+banners/dados.avaliativo.json
+banners/preview-avaliativo.html
 paleta_cor/
 
 # Documentos: só os listados abaixo são publicados
@@ -9,6 +12,8 @@ doc/*
 !doc/HISTORICO.md
 !doc/SALA_SCRIPT.md
 !doc/LICENCIAMENTO.md
+!doc/CALENDARIO_AVALIATIVO.md
+!doc/CONFIGURACAO_AVALIACOES.md
 
 # Chaves e segredos (a chave privada das licenças fica fora do repositório)
 *.pem
@@ -16,6 +21,7 @@ doc/*
 chave-privada*
 .env*
 .claude/
+.omc/
 
 # Imagens (logo e fotos licenciadas não são publicadas)
 img/logo_*
@@ -33,3 +39,5 @@ testes/sem-fotos/
 *.log
 .DS_Store
 Thumbs.db
+# Imagens de teste do calendário avaliativo (fundo e logo), nunca versionadas
+img/teste/
